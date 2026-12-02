@@ -54,9 +54,11 @@ with no errors and the same axioms.
 
 ## Why it matters
 
-The best known unconditional circuit lower bounds for `E^NP` are linear. So a power speedup for
-SAT, an algorithm running in time `2^(n^p)` for some p < 1, would give a superlinear one. (Such an
-algorithm would refute ETH as well; refuting ETH alone is not enough.) The proof does not use
+cslib-frontier already proves, unconditionally in Lean, that `E^NP` needs `c·n·√(log n)` gates (full binary basis)
+infinitely often (`Cslib.Complexity.exists_mem_ENP_frequently_lt_circuitComplexity`, Corollary 1.4 of
+OpenAI's ETH refutation, which is not yet peer-reviewed). A power speedup for SAT, an algorithm
+running in time `2^(n^p)` for some p < 1, would push this to `n^{1+δ}`. (Such an algorithm would
+refute ETH as well; refuting ETH alone is not enough.) The proof does not use
 OpenAI's unreviewed ETH refutation.
 
 ## Prior work
