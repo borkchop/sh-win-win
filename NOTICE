@@ -1,0 +1,32 @@
+sh-win-win
+Copyright (c) 2026 Daniel M. Borkhus
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It builds on the following third-party work:
+
+* cslib-frontier (Erik Demaine and the cslib-frontier authors), Apache License 2.0, used as a
+  dependency at commit 7e486c648c6c349b477c21d07cbf0c724153eb32. Two pieces are adapted into
+  SHWinWin.lean:
+  - The private theorem witnessLanguage_not_mem_SIZE_pow and the theorem
+    exists_mem_ENP_not_mem_SIZE_pow_of_not_SH are adapted from
+    CslibFrontier/Computability/Complexity/Classes/AlgorithmsToLowerBounds/LinearSize.lean
+    (Copyright (c) 2026 Samuel Schlesinger, Olivia Daniels, Apache License 2.0): theorems
+    LinearReduction.witnessLanguage_not_mem_SIZE and
+    exists_mem_ENP_forall_not_mem_SIZE_of_linearReduction, with the size budget and the
+    satisfiability algorithm changed.
+  - The bound nthRoot j m ≤ m^(1/j), inside witnessLanguage_not_mem_SIZE_pow, inlines the proof
+    of Nat.cast_nthRoot_le_rpow from
+    CslibFrontier/Foundations/Analysis/SpecialFunctions/NthRoot.lean
+    (Copyright (c) 2026 Samuel Schlesinger, Apache License 2.0).
+  The Satisfiability Hypothesis (MIT Hardness Group, "ETH is Dead, Long Live SH") and its
+  equivalences SH_iff_KSAT and SH_iff_WeakETH are cslib-frontier theorems, used unchanged.
+
+* borkchop/weak-eth-square, Apache License 2.0, used as a dependency at commit
+  d8c3be0d61f0987ec2eb043ef0c221636879cbb3 (theorem WeakETHSquare.SH_iff_oaiWeakETH). Through it:
+  - OpenAI's multitape Weak ETH definitions (openai/math, commit
+    3344da59991ed94f9ba711217b29c1d760badfa6, Apache License 2.0);
+  - Anthropic's Groundwork / PolyT toolkit (anthropics/formal-math, commit
+    487d55985d80f85f6b749248c513ec43eae38336, Apache License 2.0), via
+    borkchop/weak-eth-bridge-palomar.
+  None of these are copied here.

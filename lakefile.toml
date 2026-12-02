@@ -1,0 +1,17 @@
+name = "SHWinWin"
+version = "0.1.0"
+defaultTargets = ["SHWinWin"]
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier"
+rev = "7e486c648c6c349b477c21d07cbf0c724153eb32"
+
+[[require]]
+name = "WeakETHSquare"
+git = "https://github.com/borkchop/weak-eth-square"
+rev = "d8c3be0d61f0987ec2eb043ef0c221636879cbb3"
+
+[[lean_lib]]
+name = "SHWinWin"
+roots = ["SHWinWin"]
